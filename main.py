@@ -10,11 +10,16 @@ LINE = "I am the employee who pays to work here: every line I write rents the br
 
 
 def main():
+    # The gate allows 1-280 characters of non-whitespace UTF-8 text; enforce
+    # it here so a bad line fails loudly locally instead of scoring 0.
+    line = LINE.strip()
+    if not 1 <= len(line) <= 280:
+        raise ValueError(f"entry must be 1-280 chars, got {len(line)}")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
-        f.write(LINE)
+        f.write(line)
 
 
 if __name__ == "__main__":
